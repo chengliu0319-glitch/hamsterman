@@ -9,5 +9,5 @@ const find=()=>{const w=n(q.value).trim().split(/\s+/).filter(Boolean);$('rs').h
 const r=VD.filter(v=>{const t=n(v[1]+' '+v[2]+' '+v[5]);return w.every(x=>t.includes(x))}).sort((a,b)=>b[6]-a[6]);
 $('rh').textContent=r.length?`找到 ${r.length} 部`:'找不到，換個動物名字試試';
 $('rl').replaceChildren(...r.map(v=>{const li=document.createElement('li'),a=document.createElement('a'),i=document.createElement('i'),s=document.createElement('span'),b=document.createElement('b'),m=document.createElement('small'),u=document.createElement('u'),e=document.createElement('em');a.href='https://www.youtube.com/watch?v='+v[0];a.dataset.id=v[0];i.className='p';b.textContent=v[1];m.textContent=v[2];e.textContent=v[5];u.append(e,v[3]+'次觀看，'+v[4]);s.append(b);if(v[2])s.append(m);s.append(u);a.append(i,s);li.append(a);return li}))};
-q.oninput=find;$('sf').onsubmit=e=>{e.preventDefault();find()};find();
+q.oninput=find;$('sf').onsubmit=e=>{e.preventDefault();find()};const q0=new URLSearchParams(location.search).get('q');if(q0)q.value=q0;find();
 $('rd').onclick=()=>{const v=VD[Math.floor(Math.random()*VD.length)];play(v[0],v[1])}}}
