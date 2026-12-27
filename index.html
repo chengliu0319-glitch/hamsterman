@@ -35,6 +35,7 @@ h2{font-size:clamp(28px,4vw,42px);margin-bottom:26px}
 .t li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:16px;padding:14px 0;border-top:2px solid rgba(43,29,20,.13)}.t time{font-weight:900;font-size:22px;color:#b8430f;line-height:1.5}.t p{font-size:16px}
 .or{background:#ffe08a}.br{display:flex;flex-wrap:wrap;gap:10px}.br li{background:#fff;border-radius:999px;padding:7px 18px;font-weight:500}.br .m{background:var(--ink);color:#fff;font-weight:700;font-size:19px}
 .mail{background:var(--ink);color:#fff}.mail a.e{font-size:clamp(22px,5vw,44px);font-weight:900;overflow-wrap:anywhere;color:var(--y)}.mail p{max-width:36em;margin-top:14px}.lk{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:26px}.lk a{min-height:44px;display:inline-flex;align-items:center}
+.vc{background:#fff;border-radius:18px;overflow:hidden}.vc iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#2b1d14}.v .vc a{border-radius:0;height:100%}
 @media(min-width:760px){.hero .w{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end}nav{grid-column:1/-1}.hero .c{padding-bottom:64px}.st{grid-template-columns:repeat(4,minmax(0,1fr))}.pets{grid-template-columns:repeat(4,minmax(0,1fr))}.v{grid-template-columns:repeat(3,minmax(0,1fr))}.pod{grid-template-columns:repeat(3,minmax(0,1fr))}.t{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}}
 @media(min-width:1040px){.pets{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -72,7 +73,7 @@ const ts=[['2016','開始拍片','從家裡的倉鼠拍起。'],['2018','轉為�
 const big=['寶礦力水得','國泰產險','家樂氏','三得利 VARON','大研生醫','STEAMCREAM'],bs=['SUNSTAR','Surfshark','ShopBack','Saily','Speak','Emma 床墊','蕾珂詩 La CASTA','康定洗髮','radius','貓咪造咖','貓老闆','ParkCat','貪貪','ZEAL','Scoop Away','HHOLOVE','Desgeo','熊爸狗狗養育指南','毒打環衛','淨淨','一錠除','桃金企業獎'];
 const $=(i,h)=>document.getElementById(i).innerHTML=h;
 $('pl',pets.map(p=>`<li>${p[2]}<b>${p[0]}</b>${p[1]}</li>`).join(''));
-$('vl',vs.map(v=>`<a href="${Y+v[2]}"><b>${v[0]}</b><span>${v[1]}</span></a>`).join(''));
+$('vl',vs.map(v=>`<div class="vc"><iframe src="https://www.youtube-nocookie.com/embed/${v[2]}" title="${v[0]}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a href="${Y+v[2]}"><b>${v[0]}</b><span>${v[1]}</span></a></div>`).join(''));
 $('tl',ts.map(t=>`<li><time>${t[0]}</time><div><h3>${t[1]}</h3><p>${t[2]}</p></div></li>`).join(''));
 $('bl',big.map(b=>`<li class="m">${b}</li>`).join('')+bs.map(b=>`<li>${b}</li>`).join(''));
 }</script>
